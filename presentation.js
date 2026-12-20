@@ -15,7 +15,7 @@ const details = [
   'A recessed display with warm shelf lighting',
   'Veined stone and polished concrete',
   'Three private rooms lead toward the lockers',
-  ...Array(3).fill('Private bench, mirror and warm cove lighting'),
+  ...Array(3).fill('Private bench, mirror and red cove lighting'),
   'Bottle fillers and towel return',
   'A red infinity frame beside the studio',
   'A washroom with a roll-in shower',

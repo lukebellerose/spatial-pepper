@@ -566,6 +566,7 @@ amenities({
   brass,
   porcelain,
   gold,
+  red,
   linen,
   marble,
   wall,
@@ -735,9 +736,11 @@ for (let z of [958, 1090, 1144]) {
   cyl(white, 869, 298, z, 4, 4)
   wash(958, 203, z, 109, 204, 0xff974a, -pi / 2, 0, 0.45)
 }
-box(gold, 384, 186, 798, 298, 2, 2)
-wash(384, 175, 797, 384, 78, 0xff974b)
-box(gold, 384, 8, 798, 298, 2, 2)
+for (const y of [186, 8]) {
+  box(red, 384, y, 798, 298, 2, 2)
+  wash(384, y, 799.1, 373, 48, 0xff0011, 0, 0, 0.72)
+}
+wash(384, 0.6, 800, 368, 50, 0xff0011, 0, -pi / 2, 0.52)
 
 for (let x of [749, 1052, 1355]) wash(x, 177, 1579, 72, 153, 0xffa452, 0, 0, 0.15)
 for (let x of [325, 595, 864]) wash(x, 207, 746, 189, 230, 0xff0011, pi, 0, 0.23)

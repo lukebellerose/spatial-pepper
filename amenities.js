@@ -23,6 +23,7 @@ export function amenities({
   brass,
   porcelain,
   gold,
+  red,
   linen,
   marble,
   wall,
@@ -82,8 +83,8 @@ export function amenities({
   function seating(x, z, side) {
     for (let i = 0; i < 10; i++) box(oak, x - 33.3 + i * 7.4, 38, z, 7, 4, 31)
     for (const k of [-1, 1]) box(steel, x + k * 29, 18, z, 3, 36, 26)
-    box(gold, x, 34, z + side * 13, 69, 0.85, 1.2)
-    wash(x, 19, z - side * 13, 91, 61, 0xffa456, side > 0 ? 0 : pi, 0, 0.62)
+    box(red, x, 34, z + side * 13, 69, 0.85, 1.2)
+    wash(x, 19, z - side * 13, 91, 61, 0xff0011, side > 0 ? 0 : pi, 0, 0.62)
     shadow(x, z, 128, 69)
     for (let i = 0; i < 3; i++) box(towel, x + 19, 42.5 + i * 4.5, z, 23, 4.3, 19)
     roll(x + 19, 59, z)
@@ -91,11 +92,11 @@ export function amenities({
   function cove(x, z, w, d) {
     for (const k of [-1, 1]) {
       box(coal, x + k * (w / 2 - 5), 272, z, 9, 9, d)
-      box(gold, x + k * (w / 2 - 10), 277, z, 1, 1, d)
+      box(red, x + k * (w / 2 - 10), 277, z, 1, 1, d)
       box(coal, x, 272, z + k * (d / 2 - 5), w, 9, 9)
-      box(gold, x, 277, z + k * (d / 2 - 10), w, 1, 1)
+      box(red, x, 277, z + k * (d / 2 - 10), w, 1, 1)
     }
-    wash(x, 299, z, w * 1.5, d * 1.6, 0xffcb90, 0, pi / 2, 0.8)
+    wash(x, 299, z, w * 1.5, d * 1.6, 0xff0011, 0, pi / 2, 0.8)
     cyl(gold, x, 296, z, 3, 4)
   }
   function hooks(x, z, dir) {
@@ -105,6 +106,10 @@ export function amenities({
     }
     for (let k = -4; k <= 4; k++)
       box(linen, x - 18 + k * 1.55, 114 + Math.abs(k), z - dir * (1.5 + Math.cos(k * 2)), 2, 54, 2.4)
+  }
+  function verticalStrip(x, y, z, height, side) {
+    box(red, x, y, z, 1, height, 1.2)
+    wash(x + side * 0.6, y, z, 19, height * 1.24, 0xff0011, side * pi / 2, 0, 0.52)
   }
   function jamb(x, z, side, n) {
     box(wall, x, 238, z, 9, 124, 50)
@@ -118,13 +123,13 @@ export function amenities({
     cove(1005, z + 16, 76, 99)
     seating(1005, z + (i === 0 ? 42 : 47), -1)
     for (let k = 0; k < 14; k++) box(oak, 1005 + (k - 6.5) * 5.3, 114, z + (i === 0 ? 58 : 63), 4.9, 227, 3)
-    box(gold, 1005, 202, z + (i === 0 ? 55 : 60), 75, 1.2, 1)
-    wash(1005, 192, z + (i === 0 ? 55 : 60), 102, 106, 0xffab61, pi)
+    box(red, 1005, 202, z + (i === 0 ? 55 : 60), 75, 1.2, 1)
+    wash(1005, 192, z + (i === 0 ? 55 : 60), 102, 106, 0xff0011, pi)
     hooks(1005, z + (i === 0 ? 49 : 54), -1)
     panel(1041, z + 16, 98, 222, true)
     box(brass, 1039, 110, z + 5, 2, 163, 41)
     reflector(1037, 110, z + 5, 38, 160, -pi / 2, 0, 'vanity')
-    for (let k of [-1, 1]) box(gold, 1036, 110, z + 5 + k * 20, 1, 158, 1)
+    for (let k of [-1, 1]) verticalStrip(1036, 110, z + 5 + k * 20, 158, -1)
     light(996, 160, z + 14, 0xffd09f, 6500, 155)
   }
   function shower(x, z, side, deep = false) {
@@ -136,8 +141,8 @@ export function amenities({
     panel(x, back, 75)
     panel(x - 36, z, d, 216, true)
     if (!deep) panel(x + 36, z, d, 216, true)
-    box(gold, x, 214, back + side * 2, 72, 1, 2)
-    wash(x, 197, back + side * 2, 123, 111, 0xffb668, side > 0 ? 0 : pi)
+    box(red, x, 214, back + side * 2, 72, 1, 2)
+    wash(x, 197, back + side * 2, 123, 111, 0xff0011, side > 0 ? 0 : pi)
     cyl(steel, x, 244, z, 1.1, 111)
     cyl(chrome, x, 189, z, 13, 2)
     for (let j = -4; j <= 4; j++)
@@ -169,7 +174,7 @@ export function amenities({
     const seat = [776, 1096, 1147][i]
     seating(188, seat, -side)
     hooks(188, seat + side * 10, -side)
-    box(gold, 152, 127, z, 1, 135, 1)
+    verticalStrip(152, 127, z, 135, 1)
     panel(151, z, 61, 216, true)
     light(193, 147, z, 0xffbc85, 6300, 126)
     shower(188, [895, 981, 1265][i], side)
@@ -193,7 +198,7 @@ export function amenities({
     }
   for (let h of [64, 118, 170]) {
     box(oak, 163, h, 1481, 24, 3, 101)
-    box(gold, 175, h - 2, 1481, 1, 1, 95)
+    box(red, 175, h - 2, 1481, 1, 1, 95)
     for (let z of [1452, 1482, 1512]) for (let y of [4, 10, 16]) box(towel, 163, h + y, z, 23, 5, 25)
   }
   for (let h of [146, 191]) {
@@ -246,7 +251,8 @@ export function amenities({
   function basin(x, z, dir) {
     box(marble, x, 71, z, 33, 7, 45)
     box(oak, x, 50, z, 30, 35, 43)
-    box(gold, x, 32, z, 30, 1, 41)
+    box(red, x, 32, z, 30, 1, 41)
+    wash(x, 0.6, z, 67, 77, 0xff0011, 0, -pi / 2, 0.48)
     mesh(sink, porcelain, x, 74, z, 1, 1, 1.27)
     cyl(chrome, x, 76, z, 1.6, 0.4)
     cyl(chrome, x - dir * 13, 86, z, 1.2, 23)
@@ -255,7 +261,7 @@ export function amenities({
     const mx = x - dir * 14
     box(brass, mx, 139, z, 1, 78, 46)
     reflector(mx + dir, 139, z, 43, 75, (dir * pi) / 2, 0, 'vanity')
-    for (let k of [-1, 1]) box(gold, mx + dir * 2, 139, z + k * 22, 1, 73, 1)
+    for (let k of [-1, 1]) verticalStrip(mx + dir * 2, 139, z + k * 22, 73, dir)
     light(x + dir * 16, 143, z, 0xffddaf, 3850, 95)
   }
   function toilet(x) {
@@ -279,8 +285,8 @@ export function amenities({
     if (!accessible) panel(b - dir * 16, 1058, 156, 207, true)
     cove(x + dir * 10, 1057, 91, 149)
     light(x, 163, 1051, 0xffe2c5, 11300, 172)
-    box(gold, x, 206, 1134, accessible ? 90 : 79, 1, 1)
-    wash(x, 181, 1133, 131, 125, 0xffb774, pi)
+    box(red, x, 206, 1134, accessible ? 90 : 79, 1, 1)
+    wash(x, 181, 1133, 131, 125, 0xff0011, pi)
     const side = accessible ? 733 : x - dir * 45
     mesh(round, towel, side, 62, 1081, 5, 10, 5, 0, pi / 2)
     box(steel, side, 62, 1087, 13, 2, 2)
@@ -303,12 +309,12 @@ export function amenities({
   box(coal, 590, 76, 776, 39, 1, 22)
   cyl(chrome, 590, 86, 763, 1.6, 26)
   box(chrome, 590, 99, 769, 3, 3, 13)
-  box(gold, 647, 153, 761, 169, 2, 2)
-  wash(647, 132, 762, 230, 133, 0xffb063)
+  box(red, 647, 153, 761, 169, 2, 2)
+  wash(647, 132, 762, 230, 133, 0xff0011)
   for (let z of [944, 987]) {
     box(steel, 758, 99, z, 6, 76, 39)
     box(black, 762, 99, z, 3, 58, 30)
-    box(gold, 765, 126, z, 2, 1, 26)
+    box(red, 765, 126, z, 2, 1, 26)
     cyl(chrome, 767, 122, z, 2, 8)
     box(steel, 767, 70, z, 15, 3, 32)
   }
