@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <meta name="robots" content="noindex,nofollow,noarchive" />
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,viewport-fit=cover"
+  />
+  <title>Pepper Pilates • Presentation • SPATIAL 002</title
+  ><link rel="icon" href="data:," /><link rel="stylesheet" href="style.css" />
+  <body>
+    <canvas tabindex="-1" id="view" aria-label="Pepper Pilates 3D walkthrough"></canvas>
+    <section id="cover"><small>Kelowna, British Columbia</small><h1>Pepper <br>Pilates</h1><p>3131 Lakeshore Road</p></section>
+    <button id="skip">Skip intro →</button>
+    <section id="chapter" aria-live="polite"><small id="section"></small><h2 id="roomTitle"></h2><p id="detail"></p></section>
+    <section id="hubs" aria-label="Explore rooms"></section>
+    <div id="transport"><button id="play">▶ Play tour</button><button id="full" aria-label="Fullscreen">⛶</button></div>
+    <div id="shortcuts"><button id="explore">⊞ &nbsp; Explore</button><button id="studio">Studio ↗</button></div>
+    <dialog id="directory"><button id="dismiss" aria-label="Close explorer">×</button><small>PEPPER PILATES &nbsp; / &nbsp; 002</small><h2>Explore the studio</h2><button id="lookUp">Locker cove ↗</button> <button id="lookHall">Hall cove ↗</button><div id="list"></div><button id="replay">↻ &nbsp; Replay cloud intro</button></dialog>
+    <header>
+      <div>
+        <b>SPATIAL</b>
+      </div>
+      <div id="daylight"><label for="sun">Time of day <strong id="period">Sunset</strong></label>
+        <input type="range" id="sun" aria-label="Time of day" min="0" max="3" value="2" step="1"/>
+        <div id="periods"></div></div>
+      <div class="tools">
+        <select id="light" aria-label="Lighting">
+          <option>Morning</option>
+          <option>Midday</option>
+          <option selected>Sunset</option>
+          <option>Night</option></select
+        ><button id="clean" aria-label="Hide controls" title="Show or hide controls (H)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M2 12Q12 -2 22 12Q12 26 2 12Z" />
+            <circle cx="12" cy="12" r="3.4" />
+          </svg></button
+        >
+      </div>
+    </header>
+    <aside>
+      <button id="toggle" aria-expanded="true"><span id="planRoom">Floor plan</span> <span>−</span></button>
+      <svg id="map" viewBox="70 0 1360 1690" aria-label="Jump to a room"></svg>
+      <button id="expand">Expand plan ↗</button>
+    </aside>
+    <button id="cove" aria-pressed="true" hidden>Red cove · On</button>
+    <footer>
+      <output id="percent">0%</output><div id="help">Scroll to move · Drag to look</div>
+      <nav>
+        <button id="prev" aria-label="Previous stop">‹</button
+        ><select id="rooms" aria-label="Choose a view"></select
+        ><button id="next" aria-label="Next stop">›</button>
+      </nav>
+      <input type="range" id="scrub" min="0" max="10000" value="0" aria-label="Tour progress" />
+    </footer>
+    <div id="status">Opening Pepper Pilates…</div>
+    <script type="importmap">{"imports": {"./amenities.js": "./amenities.js?v=4d7e87ab51e1", "./cove.js": "./cove.js?v=713b9cfa24b6", "./dusk.js": "./dusk.js?v=788918058b1b", "./facade.js": "./facade.js?v=9925bbd90075", "./fidelity.js": "./fidelity.js?v=b1e42154ec19", "./lounge.js": "./lounge.js?v=aa3f128054ab", "./millwork.js": "./millwork.js?v=af01c348ac02", "./model.js": "./model.js?v=e257acb9c063", "./plan.js": "./plan.js?v=b839e5280372", "./presentation.js": "./presentation.js?v=8517439a06fb", "./rack.js": "./rack.js?v=e71c49c6367e", "./render.js": "./render.js?v=eef9085f9531", "./site.js": "./site.js?v=7e37d972fc9b", "./three.core.js": "./three.core.js?v=613e370f7663", "./three.module.js": "./three.module.js?v=104f56145899", "./tour.js": "./tour.js?v=e6828d1dc5b7", "./walk.js": "./walk.js?v=99a8defd4c89"}}</script>
+    <script type="module" src="tour.js"></script>
+  </body>
+</html>
