@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head>
-<base href="./assets-f15195baef/">
+<base href="./assets-b6f1846f79/">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><title>SPATIAL · Explore</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="world.css"></head>
@@ -22,13 +22,15 @@
 <div id="stick" aria-label="Drag to walk"><i></i></div>
 <div id="hint" role="status"></div>
 <footer>
- <section id="title"><small id="count"></small><h1 id="room">Storefront</h1><div id="steps"></div></section>
+ <section id="title"><small id="count"></small><h1 id="room">Pepper Pilates</h1><div id="steps"></div><div id="orbitHint">Drag to orbit</div><button id="skip">Skip descent</button></section>
  <div id="modes">
  <button id="free" aria-pressed="true"><i data-icon="compass"></i>Explore</button>
  <button id="tour"><i data-icon="path"></i><span>Tour</span></button>
  <button id="film"><i data-icon="play"></i>Film</button>
  </div>
- <div id="travel"><button id="plan"><i data-icon="map"></i><span>Floor plan</span></button>
+ <div id="travel"><button id="plan" aria-label="Floor plan"><i data-icon="map"></i><span>Floor plan</span></button>
+ <button id="store"><span>Storefront</span> <i data-icon="next"></i></button>
+ <button id="entrance">Entrance</button>
  <button id="prev" title="Previous place" aria-label="Previous place"><i data-icon="back"></i></button>
  <button id="next" title="Next place" aria-label="Next place"><i data-icon="next"></i></button></div>
 </footer>
@@ -39,8 +41,9 @@
  <button id="resume">Explore from here <i data-icon="next"></i></button>
 </div>
 <dialog id="sheet"><div class="row"><h2>Floor plan</h2><button aria-label="Close" class="close"><i data-icon="close"></i></button></div>
-<div id="plans"><svg id="map" aria-label="Interactive plan"></svg><div id="directory"></div></div>
+<nav id="exterior"><button id="building">Building overview</button><button id="replay">Replay descent</button></nav><div id="plans"><svg id="map" aria-label="Interactive plan"></svg><div id="directory"></div></div>
 <section id="guide" hidden>
+<p>Drag to orbit the building. Choose Storefront or Entrance to approach. Return through Floor plan → Building overview.</p>
 <p>Drag to look around. Walk with <b>W A S D</b>, scroll, or double-tap a spot on the floor. On touchscreens drag the thumbstick to move.</p>
 <p>Choose a pin to walk there. Use the floor plan to jump between rooms. Start a guided tour and take control at any time.</p>
 <p>Press <b>C</b> to compare finishes at the same position. Enhanced mode uses AI detail near the storefront and entry at sunset. Other areas use real-time materials.</p>
